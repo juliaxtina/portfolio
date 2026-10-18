@@ -191,6 +191,32 @@ columns: [
   ],
 },
       
+ 
+{
+  title: "Iterations and improvements",
+  description:
+    "Based on the usability testing insights, I implemented the identified corrections and refined the platform experience. The improvements focused on increasing interaction consistency, clarifying navigation, and simplifying key user flows.",
+},
+{
+  columns: [
+    {
+      icon: "CursorArrowRaysIcon",
+      text: "Expanded clickable areas and corrected missing navigation links to make interactions more accessible and reliable.",
+    },
+    {
+      icon: "Squares2X2Icon",
+      text: "Standardized hover states and interaction patterns to create a more consistent experience across the platform.",
+    },
+    {
+      icon: "ArrowPathIcon",
+      text: "Refined portfolio management flows to make navigation clearer and actions more intuitive.",
+    },
+    {
+      icon: "CheckCircleIcon",
+      text: "Improved visual feedback to make system responses and action outcomes more predictable.",
+    },
+  ],
+},
 
 
 {
