@@ -1,28 +1,29 @@
 export function HeroBig() {
   return (
-    <>
-      <section className="py-32 px-6 lg:py-48">
-        <div className="max-w-screen-xl mx-auto">
-          {/* TÍTULO EM LARGURA TOTAL */}
-          <h1 className="w-full mb-4 text-6xl font-semibold tracking-tight leading-tight md:text-6xl xl:text-7xl dark:text-gray-100">
-            Hello, I'm Júlia Pantaleão
-          </h1>
+    <section className="py-32 px-6 lg:py-48">
+      <div className="max-w-screen-xl mx-auto">
+        {/* TÍTULO EM LARGURA TOTAL */}
+        <h2 className="max-w-2xl mb-4 text-2xl font-semibold tracking-tight leading-tight md:text-3xl xl:text-4xl dark:text-gray-100">
+          Brazilian Product Designer with 6 years of experience designing
+            digital products and end-to-end user experiences.
+        </h2>
 
-          {/* BIO MENOR */}
-          <div className="text-gray-500 md:text-base lg:text-xl dark:text-gray-400 font-body mt-4 mb-10 max-w-4xl">
-            <p>A Product Designer helping brands turn ideas into functional and bold visual stories.</p>
-          </div>
-
-          {/* LINK */}
-          <a
-            href="/about"
-            className="inline-flex items-center py-2.5 px-5 me-2 text-md font-medium text-white focus:outline-none bg-indigo-600 rounded-full bg-indigo-600 hover:bg-indigo-800 focus:z-10 focus:ring-4 focus:ring-slate-200 dark:focus:ring-slate-700 dark:bg-indigo-600 dark:text-white dark:hover:text-white dark:hover:bg-indigo-800 mx-auto"
-          >
-            Get to know more about me
-           </a>
+        {/* BIO MENOR - Largura reduzida com max-w-md */}
+        <div className="text-indigo-800 font-semibold md:text-base lg:text-xl dark:text-gray-100 font-title mt-4 mb-10 max-w-md">
+          <p>
+            
+          </p>
         </div>
-      </section>
-    </>
+
+        {/* LINK */}
+        <a
+          href="/about"
+          className="inline-flex items-center py-2.5 px-5 me-2 text-md font-medium text-white focus:outline-none bg-indigo-600 rounded-full hover:bg-indigo-800 focus:z-10 focus:ring-4 focus:ring-slate-200 dark:focus:ring-slate-700 dark:bg-indigo-600 dark:text-white dark:hover:text-white dark:hover:bg-indigo-800"
+        >
+          Get to know more about me
+        </a>
+      </div>
+    </section>
   );
 }
 

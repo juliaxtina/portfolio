@@ -18,7 +18,7 @@ export default function Home(){
         <div class="bg-white dark:bg-slate-800 *:transition-colors duration-1000 ease-in-out">
             <Menu />
             <HeroBig/>
-            <Image2x photos={photos}/>
+            {/* <Image2x photos={photos}/> */}
             <Feature />
             <Content />
             <Footer />

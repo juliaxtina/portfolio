@@ -19,7 +19,7 @@ const About = () => {
     {
       title: "Júlia Pantaleão",
       description:
-        "26y | São Paulo - Brasil 📍",
+        "27 | São Paulo - Brasil 📍",
       image: "../img/photos/profile.jpg",
     },
     /* { title: 'Title 2', description: 'Description 2' }, */
