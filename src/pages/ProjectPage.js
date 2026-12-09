@@ -239,14 +239,14 @@ const ProjectPage = () => {
                               class="d-block w-full bg-slate-100/80 py-4 px-6 rounded-lg"
                             >
                               {column.icon &&
-                                (() => {
-                                  const IconComponent = Icons[column.icon];
-                                  return (
-                                    <p className="text-gray-400 text-sm my-2">
-                                      <IconComponent className="size-6 text-[#2B3DA1]" />
-                                    </p>
-                                  );
-                                })()}
+                              (() => {
+                                const IconComponent = Icons[column.icon];
+                                return (
+                                  <p className="text-gray-400 text-sm my-2">
+                                    <IconComponent className="size-6 text-[#2B3DA1]" />
+                                  </p>
+                                );
+                              })()}
 
                                 <p class="font-bold text-grey-900 my-2">
                                 {column.title}
@@ -291,11 +291,12 @@ const ProjectPage = () => {
         {column.icon &&
           (() => {
             const IconComponent = Icons[column.icon];
-            return (
+
+            return IconComponent ? (
               <p className="text-gray-400 text-sm mb-2">
                 <IconComponent className="size-6 text-[#2B3DA1]" />
               </p>
-            );
+            ) : null;
           })()}
 {column.description && (
                       <>

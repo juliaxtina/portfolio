@@ -4,6 +4,11 @@ import {
     PaintBrushIcon,
     Squares2X2Icon,
     LightBulbIcon,
+    FolderSearchIcon,
+    EyeIcon,
+    HeartHandshakeIcon,
+    UserGroupIcon,
+    CursorArrowRaysIcon,
   } from '@heroicons/react/24/outline'
 
 export default function Feature() {
