@@ -11,7 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 // Nome ao lado do logo
-const NAME = "Júlia Pantaleão, Product Designer";
+const NAME = "Júlia Pantaleão";
 const EMAIL = "juliacristinap.santos@gmail.com";
 
 function classNames(...classes) {
@@ -62,6 +62,15 @@ const Menu = ({ className }) => {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { projectName } = useParams();
+
+  const navLinkClass = `text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
+    projectName ? "text-white" : "text-slate-900 dark:text-white"
+  }`;
+  const mutedLinkClass = `text-sm font-normal leading-6 transition-colors ${
+    projectName
+      ? "text-white/70 hover:text-white"
+      : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+  }`;
   return (
     <header className={`${className}`}>
       <nav
@@ -99,44 +108,50 @@ const Menu = ({ className }) => {
           </button>
         </div>
 
-        {/* Direita: links (desktop) */}
-        <div className="hidden items-center justify-end gap-x-8 whitespace-nowrap lg:flex">
-          <a
-            href="/"
-            className={`text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
-              projectName ? "text-white" : "text-slate-900 dark:text-white"
-            }`}
-          >
+        {/* Centro: links principais (desktop) */}
+        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-x-8 whitespace-nowrap lg:flex">
+          <a href="/" className={navLinkClass}>
             Projects
           </a>
-          <a
-            href="/about"
-            className={`text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
-              projectName ? "text-white" : "text-slate-900 dark:text-white"
-            }`}
-          >
+          <a href="/about" className={navLinkClass}>
             About me
           </a>
-          <div className="flex items-center gap-x-3">
-            <a
-              href="/contact"
-              className={`text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
-                projectName ? "text-white" : "text-slate-900 dark:text-white"
-              }`}
+          <a href="/contact" className={navLinkClass}>
+            Contact
+          </a>
+        </div>
+
+        {/* Direita: e-mail, LinkedIn e tema (desktop) */}
+        <div className="hidden items-center justify-end gap-x-5 whitespace-nowrap lg:flex">
+          <a href={`mailto:${EMAIL}`} className={`hidden xl:inline ${mutedLinkClass}`}>
+            {EMAIL}
+          </a>
+          <a
+            href="https://linkedin.com/in/juliacristina"
+            className={navLinkClass}
+            onClick={() => handleSubmit("Menu", "social-linkedin", "social-icon")}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              strokeWidth="1.35"
+              stroke="currentColor"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              Contact
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className={`hidden text-sm font-normal leading-6 transition-colors xl:inline ${
-                projectName
-                  ? "text-white/70 hover:text-white"
-                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-              }`}
-            >
-              {EMAIL}
-            </a>
-          </div>
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+              <path d="M8 11l0 5" />
+              <path d="M8 8l0 .01" />
+              <path d="M12 16l0 -5" />
+              <path d="M16 16v-3a2 2 0 0 0 -4 0" />
+            </svg>
+            <span className="sr-only">LinkedIn</span>
+          </a>
           <SunIcon
             className="h-5 w-5 cursor-pointer hidden dark:block dark:text-white"
             aria-hidden="true"
