@@ -11,7 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 // Nome ao lado do logo
-const NAME = "Júlia Pantaleão";
+const NAME = "Júlia Pantaleão, Product Designer";
 const EMAIL = "juliacristinap.santos@gmail.com";
 
 function classNames(...classes) {
