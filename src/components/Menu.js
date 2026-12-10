@@ -1,35 +1,18 @@
 import React, { useEffect } from "react";
-import { Fragment, useState } from "react";
-import { Dialog, Popover, Transition } from "@headlessui/react";
+import { useState } from "react";
+import { Dialog } from "@headlessui/react";
 import { useParams } from "react-router-dom";
 import { trackGAEvent } from "./google-analytics";
 import {
   Bars3Icon,
-  CameraIcon,
-  PaintBrushIcon,
   XMarkIcon,
   SunIcon,
   MoonIcon,
 } from "@heroicons/react/24/outline";
-const products = [
-  {
-    name: "Design",
-    description: "Here are some design projects I've worked on recently.",
-    href: "/projects",
-    icon: PaintBrushIcon,
-  },
-  {
-    name: "Photography",
-    description:
-      "Take a look at the amazing landscapes, pre-wedding photos, portraits and much more.",
-    href: "/photos",
-    icon: CameraIcon,
-  },
-];
-/* const callsToAction = [
-  { name: 'Watch demo', href: '#', icon: PlayCircleIcon },
-  { name: 'Contact sales', href: '#', icon: PhoneIcon },
-] */
+
+// Nome ao lado do logo
+const NAME = "Júlia Pantaleão, Product Designer";
+const EMAIL = "juliacristinap.santos@gmail.com";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -82,172 +65,90 @@ const Menu = ({ className }) => {
   return (
     <header className={`${className}`}>
       <nav
-        className="mx-auto flex max-w-7xl lg:py-10 items-center justify-between p-6 "
+        className="relative mx-auto flex max-w-screen-2xl items-center justify-between px-6 py-4 md:px-10"
         aria-label="Global"
       >
-        <div className="flex lg:flex-1">
-          <a href="/" className="-m-1.5 p-1.5">
-            <span className="sr-only">Júlia Pantaleão</span>
-            {projectName && (
-                <>
-                  <img
-              className="size-16 w-auto  transition-all duration-1000 ease-in-out"
-              src="/img/photos/flaticonlogo.png"
-              alt="" onClick={() => handleSubmit("Menu", "menu-logo", "button-home")}
-            />
-                </>
-              )}
-            
-              {!projectName && (
-                <>
-                  <img
-              className="size-16 w-auto transition-all duration-1000 ease-in-out dark:brightness-110 "
-              src="/img/photos/flaticonlogo.png" onClick={() => handleSubmit("Menu", "menu-logo", "button-home")}
-              alt=""
-            />
-                </>
-              )}
+        {/* Esquerda: logo + nome */}
+        <a href="/" className="flex items-center gap-3">
+          <img
+            className={`h-10 w-auto transition-all duration-1000 ease-in-out ${
+              projectName ? "" : "dark:brightness-110"
+            }`}
+            src="/img/photos/flaticonlogo.png"
+            alt=""
+            onClick={() => handleSubmit("Menu", "menu-logo", "button-home")}
+          />
+          <span
+            className={`text-sm font-medium whitespace-nowrap ${
+              projectName ? "text-white" : "text-slate-900 dark:text-white"
+            }`}
+          >
+            {NAME}
+          </span>
+        </a>
 
-          </a>
-        </div>
-        <div className="flex lg:hidden">
+        {/* Direita: botão do menu (mobile) */}
+        <div className="ml-auto flex lg:hidden">
           <button
             type="button"
             className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 "
             onClick={() => setMobileMenuOpen(true)}
           >
             <span className="sr-only">Open main menu</span>
-            <Bars3Icon className="h-6 w-6 " aria-hidden="true" />
+            <Bars3Icon className="h-5 w-5 " aria-hidden="true" />
           </button>
         </div>
-        <Popover.Group className="hidden lg:flex lg:gap-x-12 ">
-          <Popover className="relative ">
-            
 
-            <Transition
-              as={Fragment}
-              enter="transition ease-out duration-200"
-              enterFrom="opacity-0 translate-y-1"
-              enterTo="opacity-100 translate-y-0"
-              leave="transition ease-in duration-150"
-              leaveFrom="opacity-100 translate-y-0"
-              leaveTo="opacity-0 translate-y-1"
-            >
-              <Popover.Panel className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-md overflow-hidden rounded-3xl shadow-2xl ring-1 ring-gray-900/10 bg-white dark:bg-slate-900">
-                <div className="p-4">
-                  {products.map((item) => (
-                    <div
-                      key={item.name}
-                      className="group relative flex items-center gap-x-6 rounded-lg p-4 text-md leading-6 hover:bg-slate-50 dark:hover:bg-slate-800/40"
-                    >
-                      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-slate-50 group-hover:bg-white">
-                        <item.icon
-                          className="h-6 w-6 text-gray-600  group-hover:text-slate-600"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div className="flex-auto">
-                        <a
-                          href={item.href}
-                          className="block text-lg font-semibold text-gray-900 dark:text-white"
-                        >
-                          {item.name}
-                          <span className="absolute inset-0" />
-                        </a>
-                        <p className="text-md mt-1 text-gray-600 dark:text-gray-400">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                {/*  <div className="grid grid-cols-2 divide-x divide-gray-900/5 bg-slate-50">
-                  {callsToAction.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="flex items-center justify-center gap-x-2.5 p-3 text-sm font-semibold leading-6 text-gray-900 hover:bg-slate-100"
-                    >
-                      <item.icon className="h-5 w-5 flex-none text-gray-400" aria-hidden="true" />
-                      {item.name}
-                    </a>
-                  ))}
-                </div> */}
-              </Popover.Panel>
-            </Transition>
-          </Popover>
+        {/* Direita: links (desktop) */}
+        <div className="hidden items-center justify-end gap-x-8 whitespace-nowrap lg:flex">
           <a
-            href="/projects"
-            className="text-lg font-semibold leading-6  text-slate-900 dark:text-white hover:text-slate-700 dark:hover:text-slate-200"
+            href="/"
+            className={`text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
+              projectName ? "text-white" : "text-slate-900 dark:text-white"
+            }`}
           >
-           {projectName && (
-                <>
-                  <p class="text-white">Projects</p>
-                                 </>
-              )}
-
-              {!projectName && (
-                <>
-                  <p class="text-slate-900 dark:text-white hover:text-slate-700 dark:hover:text-slate-200">
-                    Projects</p>
-                  
-                 
-                </>
-              )}
+            Projects
           </a>
           <a
             href="/about"
-            className="text-lg font-semibold leading-6  text-slate-900 dark:text-white hover:text-slate-700 dark:hover:text-slate-200"
+            className={`text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
+              projectName ? "text-white" : "text-slate-900 dark:text-white"
+            }`}
           >
-           {projectName && (
-                <>
-                  <p class="text-white">About me</p>
-                                 </>
-              )}
-
-              {!projectName && (
-                <>
-                  <p class="text-slate-900 dark:text-white hover:text-slate-700 dark:hover:text-slate-200">
-                    About me</p>
-                  
-                 
-                </>
-              )}
+            About me
           </a>
-          
-
+          <div className="flex items-center gap-x-3">
+            <a
+              href="/contact"
+              className={`text-sm font-normal leading-6 transition-colors hover:text-slate-500 dark:hover:text-slate-300 ${
+                projectName ? "text-white" : "text-slate-900 dark:text-white"
+              }`}
+            >
+              Contact
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className={`hidden text-sm font-normal leading-6 transition-colors xl:inline ${
+                projectName
+                  ? "text-white/70 hover:text-white"
+                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              }`}
+            >
+              {EMAIL}
+            </a>
+          </div>
           <SunIcon
-            className="h-6 w-6 cursor-pointer hidden dark:block dark:text-white"
+            className="h-5 w-5 cursor-pointer hidden dark:block dark:text-white"
             aria-hidden="true"
             id="light"
             onClick={handleThemeClick}
           />
           <MoonIcon
-            className="h-6 w-6 cursor-pointer dark:hidden block"
+            className="h-5 w-5 cursor-pointer dark:hidden block"
             aria-hidden="true"
             id="dark"
             onClick={handleThemeClick}
           />
-        </Popover.Group>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <a
-            href="/contact"
-            className="text-lg font-semibold leading-6  text-slate-900 dark:text-white hover:text-slate-700 dark:hover:text-slate-200"
-          >
-            {projectName && (
-                <>
-                  <p class="text-white">Contact <span aria-hidden="true">&rarr;</span></p>
-                  
-                </>
-              )}
-
-              {!projectName && (
-                <>
-                  <p class="text-slate-900 dark:text-white hover:text-slate-700 dark:hover:text-slate-200">
-                    Contact <span aria-hidden="true">&rarr;</span></p>
-                </>
-              )} 
-          </a>
         </div>
       </nav>
       <Dialog

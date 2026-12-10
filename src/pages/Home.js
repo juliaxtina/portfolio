@@ -1,28 +1,19 @@
 import Menu from "../components/Menu";
-import { HeroBig } from "../components/Hero";
-import Image2x from "../components/Image2x";
-import Feature from "../components/Feature";
-import Content from "../components/Content";
+import ProjectSlider from "../components/ProjectSlider";
 import Footer from "../components/Footer";
 
-export default function Home(){
-
-    const photos = [
-        '../img/projects-preview/1.jpg',
-
-        '../img/projects-preview/2.jpg',
-        '../img/projects-preview/3.jpg',
-      ];
-
-    return(
-        <div class="bg-white dark:bg-slate-800 *:transition-colors duration-1000 ease-in-out">
-            <Menu />
-            <HeroBig/>
-            {/* <Image2x photos={photos}/> */}
-            <Feature />
-            <Content />
-            <Footer />
-        </div>
-    )
-
+export default function Home() {
+  return (
+    // No desktop (lg+) a página ocupa exatamente a altura da tela, sem rolagem.
+    // No celular/tablet ela continua rolando normalmente.
+    <div className="flex min-h-screen flex-col bg-white dark:bg-slate-800 *:transition-colors duration-1000 ease-in-out lg:h-[100dvh] lg:min-h-0 lg:overflow-hidden">
+      <Menu className="shrink-0" />
+      <main className="lg:min-h-0 lg:flex-1">
+        <ProjectSlider />
+      </main>
+      <div className="shrink-0">
+        <Footer />
+      </div>
+    </div>
+  );
 }
