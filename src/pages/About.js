@@ -17,9 +17,9 @@ const About = () => {
   }
   const HeroSmallTitle = [
     {
-      title: "Júlia Pantaleão",
-      description:
-        "27 | São Paulo - Brasil 📍",
+      title: "About me",
+      // description:
+      //   "27 | São Paulo - Brasil 📍",
       image: "../img/photos/profile.jpg",
     },
     /* { title: 'Title 2', description: 'Description 2' }, */
@@ -30,27 +30,25 @@ const About = () => {
       <div class="bg-white dark:bg-slate-800 transition-colors duration-1000 ease-in-out">
         <Menu />
         <HeroSmall titles={HeroSmallTitle} images={HeroSmallTitle} />
-        <section class="text-gray-600 text-md bg-slate-50 dark:bg-slate-900/50 py-8 lg:py-24 transition-colors duration-1000 ease-in-out">
+        <section class="text-gray-600 text-md bg-white dark:bg-slate-900/50 py-8 lg:py-24 transition-colors duration-1000 ease-in-out">
           <div class="max-w-screen-xl px-5 mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-3 lg:gap-24">
               <div class="col-span-2">
                 
-                <p class="mt-3 mb-8 sm:text-xl leading-relaxed text-base  dark:text-gray-400 text-balance">
-                Hi there! I'm Júlia, a Product Designer and UX/UI Specialist who started playing around with web design when I was just 12 years old (back in the days when we spent hours customizing Tumblr with glitter, gifs, and tons of copied code from Stack Overflow forums). 
+                <p className="mt-3 mb-8 sm:text-xl leading-relaxed text-base dark:text-gray-400 text-balance">
+  I'm a product designer with a background in UX/UI, focused on creating thoughtful digital experiences that balance user needs, business goals, and high-quality visual design.
 </p>
-<p class="mt-3 mb-8 sm:text-xl leading-relaxed text-base  dark:text-gray-400 text-balance">
-Today, I design digital experiences that are elegant, user-centered, and aligned with business goals. I've had the opportunity to work with startups, agencies, and currently a fintech, where I develop solutions for the financial market.
+
+<p className="mt-3 mb-8 sm:text-xl leading-relaxed text-base dark:text-gray-400 text-balance">
+  I enjoy exploring ideas, solving complex problems, and turning them into intuitive interfaces. My experience spans startups, agencies, and fintech, working across discovery, research, and interaction design.
 </p>
-<p class="mt-3 mb-8 sm:text-xl leading-relaxed text-base  dark:text-gray-400 text-balance">
-I’ve worked across agile teams, collaborating closely with developers, product managers, and stakeholders to bring ideas to life: from discovery and user research to high-fidelity interfaces and interactive prototypes. 
-</p>
-<h3 class="mb-4 mt-8 text-2xl tracking-tight font-extrabold text-gray-900 dark:text-white">
-                  When not designing:
-                </h3>
-<p class="mt-3 mb-8 sm:text-xl leading-relaxed text-base  dark:text-gray-400 text-balance">
-I love art, music and travel.
-So during my free time, I'm usually drawing (You can see some here: <a href="https://instagram.com/juliaxtina" class="underline">Instagram.</a>), reading graphic novels, watching movies, discovering new albums and new destinations.
- ✈️
+
+<h3 className="mb-4 mt-8 text-2xl tracking-tight font-extrabold text-gray-900 dark:text-white">
+  Outside of designing:
+</h3>
+
+<p className="mt-3 mb-8 sm:text-xl leading-relaxed text-base dark:text-gray-400 text-balance">
+  I make digital illustrations, read graphic novels, watch movies, and explore new music and destinations.
 </p>
           
               </div>

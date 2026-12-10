@@ -123,11 +123,16 @@ const Menu = ({ className }) => {
 
         {/* Direita: e-mail, LinkedIn e tema (desktop) */}
         <div className="hidden items-center justify-end gap-x-5 whitespace-nowrap lg:flex">
-          <a href={`mailto:${EMAIL}`} className={`hidden xl:inline ${mutedLinkClass}`}>
-            {EMAIL}
-          </a>
           <a
-            href="https://linkedin.com/in/juliacristina"
+          href={`mailto:${EMAIL}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`hidden xl:inline ${mutedLinkClass}`}
+        >
+          {EMAIL}
+</a>
+          <a
+            href="https://linkedin.com/in/juliacristina" target="_blank"
             className={navLinkClass}
             onClick={() => handleSubmit("Menu", "social-linkedin", "social-icon")}
           >
