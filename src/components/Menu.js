@@ -197,7 +197,7 @@ const Menu = ({ className }) => {
               </div>
             ) : null}
 
-            <a href="#" className="-m-1.5 p-1.5">
+            <a href="/" className="-m-1.5 p-1.5">
               <span className="sr-only">Júlia Pantaleão</span>
               <img
                 className="h-8 w-auto"
@@ -217,23 +217,26 @@ const Menu = ({ className }) => {
           <div className="mt-6 flow-root">
             <div className="-my-6 divide-y divide-gray-500/10">
               <div className="space-y-2 py-6">
-              <a
-                  href="/projects"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900  dark:text-gray-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-1000 ease-in-out"
+                <a
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 dark:text-gray-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-1000 ease-in-out"
                 >
                   Projects
                 </a>
                 <a
                   href="/about"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900  dark:text-gray-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-1000 ease-in-out"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 dark:text-gray-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-1000 ease-in-out"
                 >
                   About me
                 </a>
               </div>
               <div className="py-6">
                 <a
-                  href="#"
-                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 dark:text-gray-400 hover:bg-slate-50 transition-colors duration-1000 ease-in-out"
+                  href="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 dark:text-gray-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors duration-1000 ease-in-out"
                 >
                   Contact
                 </a>
